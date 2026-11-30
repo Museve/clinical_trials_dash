@@ -1,0 +1,11 @@
+sidebarLayout(
+  sidebarPanel(
+    selectInput("dataset", "Choose a dataset:", choices = c("rock", "pressure", "cars")),
+    sliderInput("obs", "Number of observations:", min = 1, max = 50, value = 10),
+    actionButton("update", "Update View")
+  ),
+  mainPanel(
+    plotOutput("plot"),
+    tableOutput("table")
+  )
+)
