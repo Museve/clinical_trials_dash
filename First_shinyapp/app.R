@@ -1,30 +1,19 @@
 
-# ============================================================
+
+
+# ==============================================================================
 # PROJECT: Clinical Trials Dashboard
-# ============================================================
-#
+# AUTHOR: Eric Anjeo
 # DESCRIPTION:
-# An introductory interactive Shiny application designed
-# to demonstrate fundamental Shiny development concepts
-# within a clinical trials context.
+# Interactive dashboard for clinical trial data exploration,
+# safety monitoring, and treatment-group summaries.
 #
-# FEATURES:
-# 1. Interactive user input
-# 2. Reactive greeting functionality
-# 3. Treatment arm selection
-# 4. Dynamic user interface
+# TECHNOLOGY:
+# R, Shiny, shinydashboard, dplyr, ggplot2
 #
-# TECHNOLOGIES:
-# - R Programming
-# - Shiny
-#
-# PROJECT TYPE: Portfolio / Learning Project
 # VERSION: 1.0
-# CREATED: 29 November 2026
-#
-# AUTHOR: Your Name
-#
-# ===========================================================
+# DATE: 01 December 2026
+# ==============================================================================
 ####################installing required packages##########################
 #install.packages("shiny")
 #install.packages("shinydashboard")
@@ -37,31 +26,50 @@ library(ggplot2)
 library(dplyr)
 
 
-ui <- fluidPage(
-  titlePanel("Clinical Trials Dashboard"),
-  
-  sidebarLayout(
-    sidebarPanel(
-      textInput("name", "Enter your name:", "Eric Anjeo"),
-      selectInput("treatment", "Select Treatment Arm:",
-                  choices = c("Placebo", "Drug A", "Drug B")
-      )
-    ),
-    
-    mainPanel(
-      h2("Welcome!"),
-      textOutput("greeting"),
-      h3("Selected Treatment Arm"),
-      textOutput("selected_treatment")
-    )
-  )
-)
+ui <- fluidPage(titlePanel("Clinical Trials Dashboard"),
+                
+                sidebarLayout(
+                  sidebarPanel(
+                    textInput("name", "Enter your name:", "Eric Anjeo"),
+                    selectInput(
+                      "treatment",
+                      "Select Treatment Arm:",
+                      choices = c("Placebo", "Drug A", "Drug B")
+                    ),
+                    actionButton(
+                      inputId =
+                        "run_analysis",
+                      label = "Generate Analysis",
+                      icon = icon("play")
+                    ),
+                    textOutput("analysis_result")
+                  ),
+                  
+                  mainPanel(
+                    h2("Welcome!"),
+                    textOutput("greeting"),
+                    h3("Selected Treatment Arm"),
+                    textOutput("selected_treatment")
+                  )
+                ))
 
 server <- function(input, output) {
-  
+  observeEvent(input$run_analysis, {
+    output$analysis_result <- renderText({
+      "Clinical trial analysis initiated successfully!"
+      
+    })
+    
+    observe({
+      
+      cat("Selected treatment:",
+          input$treatment, "\n")
+      
+    })
+    
+  })
   output$greeting <- renderText({
-    paste("Hello", input$name, 
-          "! Welcome to R Shiny.")
+    paste("Hello", input$name, "! Welcome to R Shiny.")
   })
   
   output$selected_treatment <- renderText({
@@ -72,7 +80,5 @@ server <- function(input, output) {
 shinyApp(
   ui = ui,
   server = server,
-  options = list(
-    launch.browser = TRUE
-  )
+  options = list(launch.browser = TRUE)
 )

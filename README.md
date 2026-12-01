@@ -1,64 +1,75 @@
 # Clinical Trials Dashboard
 
-**An Interactive R Shiny Application for Clinical Trial Data Exploration**
+### Interactive Clinical Trial Data Exploration Using R Shiny
 
 ## Project Overview
 
-The Clinical Trials Dashboard is an interactive web application developed using R and Shiny. It demonstrates the use of reactive programming, user interaction, and dynamic user interface development in a clinical research context.
+The Clinical Trials Dashboard is an interactive web application developed using R and Shiny to demonstrate practical implementation of reactive programming, dynamic user interfaces, and interactive data exploration in a clinical research environment.
 
-This project is part of a professional portfolio showcasing practical R programming, statistical programming, and clinical data visualization skills.
+This project forms part of a professional portfolio focused on clinical statistical programming, data analytics, clinical trial reporting, and interactive application development.
 
 ## Project Objectives
 
-- Develop interactive dashboards using R Shiny.
-- Demonstrate reactive programming concepts.
-- Implement dynamic user inputs and outputs.
-- Explore the foundations of clinical trial dashboard development.
-- Build a foundation for more advanced clinical data applications.
+- Develop interactive clinical research dashboards using R Shiny.
+- Demonstrate reactive programming and dynamic UI components.
+- Implement user-driven data interaction and visualization.
+- Explore practical applications of R in clinical trial data analysis.
+- Establish a foundation for advanced clinical trial analytics applications.
 
-## Technologies Used
+## Technologies and Tools
 
-| Technology | Purpose |
+| Technology | Application |
 |---|---|
-| R | Statistical programming |
+| R | Statistical programming and data analysis |
 | Shiny | Interactive web application development |
-| RStudio / Posit Cloud | Development environment |
+| shinydashboard | Dashboard layout and navigation |
+| RStudio | Development environment |
 | Git | Version control |
 | GitHub | Source code management |
 
-## Application Features
+## Current Application Features
 
 - Interactive user inputs.
 - Dynamic greeting functionality.
 - Treatment arm selection.
-- Reactive user interface components.
+- Reactive outputs.
+- Dynamic user interface components.
+## Application Preview
 
-## Future Development
+![Clinical Trials Dashboard](screenshots/app-preview.png)
 
-### Planned enhancements include:
+## Development Roadmap
 
--Clinical trial participant demographics.
+Planned enhancements include:
 
--Patient disposition analysis.
+- Clinical trial participant demographics.
+- Patient disposition analysis.
+- Adverse event and safety summaries.
+- Treatment-emergent adverse event analysis.
+- Interactive Plotly visualizations.
+- Reactive clinical data filtering.
+- Clinical efficacy analysis.
+- Forest plots and waterfall plots.
+- Integration of SDTM and ADaM datasets.
+- Docker containerization.
+- Cloud deployment.
 
--Adverse event and safety summaries.
+## Professional Skills Demonstrated
 
--Interactive Plotly visualizations.
-
--Reactive data filtering.
-
--Clinical efficacy analysis.
-
--Docker containerization and cloud deployment.
+- R programming and data manipulation.
+- Reactive programming.
+- Interactive dashboard development.
+- Clinical trial data exploration.
+- Data visualization.
+- Git and GitHub version control.
 
 ## Author
 
-# Museve
+**Museve**
 
 R Programming | Clinical Statistical Programming | Data Analytics
 
-Repository
+## Disclaimer
 
-Clinical Trials Dash on GitHub
-
-This project is developed for educational and professional portfolio purposes using non-confidential data.
+This project is developed for educational and professional portfolio purposes using non-confidential data. 
+It does not contain real patient information or confidential clinical trial data.
